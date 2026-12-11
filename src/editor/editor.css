@@ -1,0 +1,82 @@
+/* LAZY CHUNK CSS — editor. Split out by Vite so it is not in first-screen CSS. */
+
+.preview-wrap { margin-bottom: 16px; }
+.preview-label { margin: 0 0 6px; font-size: 12px; color: #5b655f; }
+.preview-box {
+  background: #e9ece8;
+  border: 1px solid var(--wall-line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  place-items: stretch;
+  max-width: 300px;
+}
+.preview-box > .stall-card { min-height: 128px; }
+
+.token-rows { display: flex; flex-direction: column; gap: 12px; }
+.token-row { display: flex; flex-direction: column; gap: 6px; }
+.token-label { font-size: 12px; font-weight: 700; color: #333d37; }
+.token-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.token-opt {
+  font: 600 12px/1 inherit;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--wall-line);
+  background: #fff;
+  color: #2b342f;
+  cursor: pointer;
+}
+.token-opt[aria-pressed="true"] {
+  border-color: #1f7a45;
+  box-shadow: 0 0 0 2px rgba(31, 122, 69, .25);
+}
+.token-opt.opt-color {
+  padding-left: 22px;
+  position: relative;
+}
+.token-opt.opt-color::before {
+  content: "";
+  position: absolute;
+  left: 8px; top: 50%;
+  transform: translateY(-50%);
+  width: 9px; height: 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(0,0,0,.2);
+}
+
+/* Fixed swatch colours (not derived from user input). */
+.sw-paper::before { background: #f6f3ea; }
+.sw-linen::before { background: #efe9db; }
+.sw-mint::before { background: #e6f2e9; }
+.sw-sky::before { background: #e4eef7; }
+.sw-sand::before { background: #f4ead7; }
+.sw-slate::before { background: #e7ebf0; }
+.sw-rose::before { background: #f7e7e7; }
+.sw-plum::before { background: #efe6f3; }
+.sw-teal::before { background: #e0f0ee; }
+.sw-amber::before { background: #f9efd6; }
+.sw-ink::before { background: #20262e; }
+.sw-charcoal::before { background: #333a43; }
+.sw-olive::before { background: #3d4a2e; }
+.sw-navy::before { background: #243a5e; }
+.sw-maroon::before { background: #5c2b2b; }
+.sw-forest::before { background: #1f4a37; }
+.sw-brown::before { background: #4a3728; }
+.sw-none::before { background: transparent; }
+.sw-r-green::before, .sw-rules-green::before { background: #2f7d4f; }
+.sw-r-blue::before, .sw-rules-blue::before { background: #2f5d8a; }
+.sw-r-gold::before, .sw-rules-gold::before { background: #b8872f; }
+.sw-r-clay::before, .sw-rules-clay::before { background: #9a5a3c; }
+.sw-r-slate::before, .sw-rules-slate::before { background: #5b6572; }
+
+.leak-diag {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--wall-line);
+  border-radius: 8px;
+  background: #f7f9f7;
+  font-size: 12px;
+}
+.leak-diag-title { margin: 0 0 6px; font-weight: 700; color: #333d37; }
+.leak-diag-body p { margin: 3px 0; }
+.leak-diag-body.warn { color: #7a3a3a; }

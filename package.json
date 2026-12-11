@@ -1,0 +1,21 @@
+{
+  "name": "market-inspection-display",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "农贸快检公示屏与快检公示签发台",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "budget": "node scripts/check-budget.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.7.0",
+    "vite": "^6.1.0"
+  }
+}

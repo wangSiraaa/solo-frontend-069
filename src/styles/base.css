@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Public display wall — base styles.
+   These styles are authored ONCE by the market; they are never derived from
+   merchant input. Merchant tokens only supply values for the --st-* variables
+   read below.
+
+   Layering contract that keeps the official green mark un-occludable:
+     * `.stall-card` is its own stacking / containment context
+       (`isolation: isolate`) and has fixed geometry.
+     * merchant sign text sits in `.sign-head/.sign-meta` at z-index auto.
+     * `.mark-area` (which hosts the sealed shadow-root mark) is the LAST child
+       and is pinned to a dedicated corner with `position: relative;
+       z-index: 3` — but within the card, not the page. A merchant sign can
+       never receive position:fixed/absolute from tokens, so it cannot climb
+       over `.mark-area`.
+   ========================================================================== */
+
+:root {
+  --wall-bg: #eef1ee;
+  --wall-ink: #1d2321;
+  --wall-line: #d7ddd8;
+  --wall-card: #ffffff;
+  --ok-green: #1f7a45;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: 400 14px/1.4 "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  background: var(--wall-bg);
+  color: var(--wall-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- App shell ---------------------------------------------------- */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--wall-line);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .03);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.topbar .subtitle {
+  color: #5b655f;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.topbar .spacer { flex: 1 1 auto; }
+
+.topbar .clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #5b655f;
+  white-space: nowrap;
+}
+
+.btn {
+  font: 600 13px/1 inherit;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--wall-line);
+  background: #f7f9f7;
+  color: #22302a;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: #eef4ef; }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  background: var(--ok-green);
+  border-color: var(--ok-green);
+  color: #ffffff;
+}
+.btn.primary:hover { background: #1a6739; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Filter / legend --------------------------------------------- */
+
+.wall-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--wall-line);
+  background: #f6f8f5;
+}
+
+.filter-chip {
+  font: 600 12px/1 inherit;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--wall-line);
+  background: #fff;
+  color: #33403a;
+  cursor: pointer;
+}
+.filter-chip[aria-pressed="true"] {
+  background: #22322a;
+  color: #fff;
+  border-color: #22322a;
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #4c5852;
+}
+.legend .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.legend .dot.ok { background: var(--ok-green); }
+.legend .dot.lock { background: #7a3a3a; }
+
+/* ---------- Wall grid --------------------------------------------------- */
+
+.wall {
+  padding: 18px 20px 48px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+/* ---------- Stall card -------------------------------------------------- */
+
+/*
+ * `contain: layout paint style` + `isolation: isolate` keep each card's
+ * rendering independent. `overflow: hidden` clips anything an errant style
+ * might try to paint past the card. Height is fixed so 60 cards stay cheap.
+ */
+.stall-card {
+  position: relative;
+  isolation: isolate;
+  contain: layout style paint;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 132px;
+  padding: 12px 13px 10px;
+  border: 1px solid var(--wall-line);
+  border-radius: var(--st-radius, 8px);
+  background: var(--st-bg, #ffffff);
+  color: var(--st-fg, #20262e);
+  font-family: var(--st-font, system-ui, sans-serif);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+
+/* Sign text is the ONLY thing the merchant tokens can paint. z-index auto. */
+.sign-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 1;
+}
+.sign-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: var(--st-weight, 600);
+  letter-spacing: var(--st-tracking, 0em);
+  color: var(--st-fg, #20262e);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sign-no {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--st-fg, #20262e);
+  opacity: .66;
+  white-space: nowrap;
+}
+.sign-rule {
+  height: 3px;
+  margin: 8px 0 8px;
+  border-radius: 2px;
+  background: var(--st-accent, transparent);
+  z-index: 1;
+}
+.sign-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 11px;
+  color: var(--st-fg, #20262e);
+  opacity: .8;
+  z-index: 1;
+}
+.sign-meta .sign-batch {
+  font-variant-numeric: tabular-nums;
+  opacity: .85;
+}
+
+/* Official mark area: LAST child, pinned within the card, above sign text. */
+.mark-area {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* The mark HOST is also given defensive properties in card context, but it
+   uses `all: initial` in its shadow root; these only affect the host box. */
+.official-mark {
+  max-width: 100%;
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  mix-blend-mode: normal !important;
+}
+.official-mark.is-warn { background: #9a3a3a; }
+.official-mark.is-neutral { background: #6b756d; }
+
+/* ---------- Footer note ------------------------------------------------- */
+
+.wall-foot {
+  padding: 0 20px 28px;
+  color: #6b756d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.wall-foot .rule {
+  margin: 14px 0 10px;
+  height: 1px;
+  background: var(--wall-line);
+}
+
+/* ---------- Drawer host (editor lazy chunk mounts here) ----------------- */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 24, 20, .38);
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
+.drawer {
+  width: min(440px, 94vw);
+  height: 100%;
+  background: #fff;
+  box-shadow: -8px 0 24px rgba(0,0,0,.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--wall-line);
+}
+.drawer-head h3 { margin: 0; font-size: 15px; }
+.drawer-body { padding: 14px 16px; overflow: auto; flex: 1 1 auto; }
+.drawer-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--wall-line);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.loading-hint { padding: 24px; color: #6b756d; font-size: 13px; }

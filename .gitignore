@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# Local, non-source scratch dirs used only to install browser deps without
+# root in this sandbox. Never committed.
+.apt/
+.chrome-deps/
